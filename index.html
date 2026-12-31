@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="tpu-classic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPU-Bench // TechPowerUp-Style GPU Specs & Benchmark Database</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">GPU</div>
+        <div class="brand-text">
+          <h1>GPU-Bench <span class="brand-tag">SpecDB</span></h1>
+          <p>NVIDIA RTX 30/40/50 &amp; AMD RX 6000/7000/9000 Benchmark &amp; Specs</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary sections">
+        <a href="index.html" class="nav-link active" data-nav="database">GPU Database</a>
+        <a href="compare.html" class="nav-link" data-nav="compare">
+          Compare GPUs <span id="nav-compare-count" class="nav-badge">2</span>
+        </a>
+        <a href="#benchmark-section" class="nav-link" data-nav="benchmark">Relative Benchmark</a>
+      </nav>
+
+      <div class="theme-controls" aria-label="Theme selection">
+        <span class="theme-label">Theme</span>
+        <div class="theme-swatches" id="theme-swatches" role="group" aria-label="Preset color themes">
+          <button type="button" class="swatch-btn active" data-theme-id="tpu-classic" title="TPU Classic Light">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #f4f6f9 50%, #1d4ed8 50%)"></span>
+            <span class="swatch-name">Classic</span>
+          </button>
+          <button type="button" class="swatch-btn" data-theme-id="obsidian" title="Obsidian Dark">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #0d1117 50%, #38bdf8 50%)"></span>
+            <span class="swatch-name">Obsidian</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Summary Strip -->
+    <section class="summary-strip" aria-label="Database summary">
+      <div class="stat-pill">
+        <span class="stat-value" id="stat-total-gpus">64</span>
+        <span class="stat-label">Desktop GPUs</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-value" id="stat-nvidia-count">33</span>
+        <span class="stat-label">NVIDIA (30 / 40 / 50)</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-value" id="stat-amd-count">31</span>
+        <span class="stat-label">AMD (6000 / 7000 / 9000)</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-value" id="stat-visible-count">64</span>
+        <span class="stat-label">Showing in Table</span>
+      </div>
+      <div class="stat-note">
+        Specs modeled on TechPowerUp GPU-Specs • Pricing omitted for manual entry
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 1: GPU SPECIFICATIONS DATABASE
+         ================================================================ -->
+    <section id="database-section" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>GPU Specifications Database</h2>
+          <p class="panel-subtitle">Filter by series, memory, or bus interface. Click any GPU name for full specifications, or add to Side-by-Side Compare.</p>
+        </div>
+        <div class="panel-actions">
+          <button type="button" id="reset-filters-btn" class="btn btn-ghost">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Series Quick Tabs -->
+      <div class="series-tabs" id="series-tabs" role="tablist" aria-label="GPU series filter">
+        <button type="button" class="series-tab active" data-series="ALL">All Series</button>
+        <button type="button" class="series-tab nvidia" data-series="RTX 50">RTX 50 Series</button>
+        <button type="button" class="series-tab nvidia" data-series="RTX 40">RTX 40 Series</button>
+        <button type="button" class="series-tab nvidia" data-series="RTX 30">RTX 30 Series</button>
+        <button type="button" class="series-tab amd" data-series="RX 9000">RX 9000 Series</button>
+        <button type="button" class="series-tab amd" data-series="RX 7000">RX 7000 Series</button>
+        <button type="button" class="series-tab amd" data-series="RX 6000">RX 6000 Series</button>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-bar">
+        <div class="filter-field filter-search">
+          <label for="search-input">Search GPU / Chip</label>
+          <input type="text" id="search-input" placeholder="e.g. RTX 4080, RX 9070 XT, AD102, Navi 48..." autocomplete="off">
+        </div>
+
+        <div class="filter-field">
+          <label for="vendor-select">Manufacturer</label>
+          <select id="vendor-select">
+            <option value="ALL">All Vendors</option>
+            <option value="NVIDIA">NVIDIA</option>
+            <option value="AMD">AMD</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="memory-select">GPU Memory</label>
+          <select id="memory-select">
+            <option value="ALL">All VRAM</option>
+            <option value="4">4 GB</option>
+            <option value="6">6 GB</option>
+            <option value="8">8 GB</option>
+            <option value="10">10 GB</option>
+            <option value="12">12 GB</option>
+            <option value="16">16 GB</option>
+            <option value="20">20 GB</option>
+            <option value="24">24 GB</option>
+            <option value="32">32 GB</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="bus-select">Bus Interface</label>
+          <select id="bus-select">
+            <option value="ALL">All Buses</option>
+            <option value="PCIe 5.0">PCIe 5.0</option>
+            <option value="PCIe 4.0">PCIe 4.0</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="sort-select">Sort By</label>
+          <select id="sort-select">
+            <option value="relPerf-desc">Benchmark Score (High → Low)</option>
+            <option value="name-asc">Product Name (A → Z)</option>
+            <option value="cores-desc">Cores (High → Low)</option>
+            <option value="boostClockMHz-desc">Boost Clock (High → Low)</option>
+            <option value="memorySizeGB-desc">GPU Memory (High → Low)</option>
+            <option value="memoryBandwidthGBs-desc">Memory Bandwidth (High → Low)</option>
+            <option value="releaseDate-desc">Release Date (Newest)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- TPU-style Dense Spec Table -->
+      <div class="table-wrap">
+        <table class="gpu-table" id="gpu-table">
+          <thead>
+            <tr>
+              <th data-sort="name">Product Name <span class="sort-ind"></span></th>
+              <th data-sort="chip">GPU Chip <span class="sort-ind"></span></th>
+              <th data-sort="releaseDate">Released <span class="sort-ind"></span></th>
+              <th data-sort="busInterface">Bus <span class="sort-ind"></span></th>
+              <th data-sort="memorySizeGB">GPU Memory <span class="sort-ind"></span></th>
+              <th data-sort="cores">Cores <span class="sort-ind"></span></th>
+              <th data-sort="boostClockMHz">Clock Speed <span class="sort-ind"></span></th>
+              <th data-sort="relPerf">Rel. Benchmark <span class="sort-ind"></span></th>
+              <th class="col-action">Compare</th>
+            </tr>
+          </thead>
+          <tbody id="gpu-table-body">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+      <div id="empty-table-state" class="empty-state hidden">
+        No GPUs match your current filters. Try clearing the search box or resetting filters.
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: RELATIVE BENCHMARK CHART
+         ================================================================ -->
+    <section id="benchmark-section" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Relative Performance &amp; Compute Benchmark</h2>
+          <p class="panel-subtitle">Compare relative rasterization performance (re-baselined to any GPU = 100%), theoretical FP32 compute (TFLOPS), or memory bandwidth.</p>
+        </div>
+        <div class="benchmark-controls">
+          <div class="filter-field">
+            <label for="bench-metric-select">Metric</label>
+            <select id="bench-metric-select">
+              <option value="relPerf">Relative Gaming Score (%)</option>
+              <option value="fp32">Theoretical FP32 (TFLOPS)</option>
+              <option value="bandwidth">Memory Bandwidth (GB/s)</option>
+              <option value="boostClock">Boost Clock (MHz)</option>
+            </select>
+          </div>
+          <div class="filter-field" id="baseline-picker-wrap">
+            <label for="bench-baseline-select">100% Baseline GPU</label>
+            <select id="bench-baseline-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="bench-legend">
+        <span class="legend-item"><span class="legend-swatch nvidia-bar"></span> NVIDIA GeForce (30 / 40 / 50)</span>
+        <span class="legend-item"><span class="legend-swatch amd-bar"></span> AMD Radeon (RX 6000 / 7000 / 9000)</span>
+        <span class="legend-note">Uses current table filters (series / vendor / search)</span>
+      </div>
+
+      <div id="benchmark-chart" class="benchmark-chart">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Compare Tray -->
+  <div id="sticky-compare-tray" class="sticky-tray hidden" aria-live="polite">
+    <div class="container sticky-tray-inner">
+      <div class="tray-items" id="tray-items"></div>
+      <div class="tray-actions">
+        <a href="compare.html" class="btn btn-primary" id="tray-jump-btn">Compare Side by Side →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GPU Detail Specification Modal (TechPowerUp-style Spec Card) -->
+  <div id="gpu-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-gpu-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-vendor-badge" class="vendor-badge">NVIDIA</span>
+          <h3 id="modal-gpu-title">GeForce RTX 5090</h3>
+          <p id="modal-gpu-sub" class="modal-sub">Blackwell • GB202 • Released 2025-01-23</p>
+        </div>
+        <button type="button" id="modal-close-btn" class="btn btn-ghost modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body">
+        <!-- Populated by app.js -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-compare-btn" class="btn btn-primary">+ Add to Side-by-Side Compare</button>
+        <button type="button" id="modal-close-footer" class="btn btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GPU-Bench SpecDB — Built for RTX 30/40/50 &amp; RX 6000/7000/9000 specs &amp; comparison</span>
+      <span>Specifications compiled from TechPowerUp GPU Database records • Pricing omitted</span>
+    </div>
+  </footer>
+
+  <script src="data/gpus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
