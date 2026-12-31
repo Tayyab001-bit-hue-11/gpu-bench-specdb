@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="tpu-classic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare GPUs // GPU-Bench SpecDB</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">GPU</div>
+        <div class="brand-text">
+          <h1>GPU-Bench <span class="brand-tag">SpecDB</span></h1>
+          <p>NVIDIA RTX 30/40/50 &amp; AMD RX 6000/7000/9000 Benchmark &amp; Specs</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary sections">
+        <a href="index.html" class="nav-link" data-nav="database">GPU Database</a>
+        <a href="compare.html" class="nav-link active" data-nav="compare">
+          Compare GPUs <span id="nav-compare-count" class="nav-badge">2</span>
+        </a>
+        <a href="index.html#benchmark-section" class="nav-link" data-nav="benchmark">Relative Benchmark</a>
+      </nav>
+
+      <div class="theme-controls" aria-label="Theme selection">
+        <span class="theme-label">Theme</span>
+        <div class="theme-swatches" id="theme-swatches" role="group" aria-label="Preset color themes">
+          <button type="button" class="swatch-btn active" data-theme-id="tpu-classic" title="TPU Classic Light">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #f4f6f9 50%, #1d4ed8 50%)"></span>
+            <span class="swatch-name">Classic</span>
+          </button>
+          <button type="button" class="swatch-btn" data-theme-id="obsidian" title="Obsidian Dark">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #0d1117 50%, #38bdf8 50%)"></span>
+            <span class="swatch-name">Obsidian</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="compare-section" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Side-by-Side GPU Comparison</h2>
+          <p class="panel-subtitle">Type any GPU name into a slot below (up to 4 GPUs) to compare specifications, clocks, memory, bus, and benchmarks side by side.</p>
+        </div>
+        <div class="panel-actions compare-top-actions">
+          <a href="index.html" class="btn btn-ghost">← Back to GPU Database</a>
+          <button type="button" id="add-compare-slot-btn" class="btn btn-secondary">+ Add Slot (Max 4)</button>
+          <button type="button" id="clear-compare-btn" class="btn btn-ghost">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Preset Quick Matchups -->
+      <div class="quick-matchups">
+        <span class="matchup-label">Quick Matchups:</span>
+        <button type="button" class="chip-btn" data-preset="nvidia-rtx-5080,amd-rx-9070-xt,nvidia-rtx-4080-super">RTX 5080 vs RX 9070 XT vs RTX 4080 SUPER</button>
+        <button type="button" class="chip-btn" data-preset="nvidia-rtx-5070,amd-rx-9070,nvidia-rtx-4070-super">RTX 5070 vs RX 9070 vs RTX 4070 SUPER</button>
+        <button type="button" class="chip-btn" data-preset="nvidia-rtx-5060-ti-16gb,amd-rx-9060-xt-16gb,nvidia-rtx-3060-12gb">RTX 5060 Ti 16GB vs RX 9060 XT 16GB vs RTX 3060 12GB</button>
+        <button type="button" class="chip-btn" data-preset="nvidia-rtx-5090,nvidia-rtx-4090,amd-rx-7900-xtx">Flagships: RTX 5090 vs RTX 4090 vs RX 7900 XTX</button>
+      </div>
+
+      <!-- Name-Lookup Slots -->
+      <div class="compare-slots" id="compare-slots">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Side-by-Side Comparison Matrix + Visual Benchmark Bars -->
+      <div id="compare-output">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- GPU Detail Specification Modal (TechPowerUp-style Spec Card) -->
+  <div id="gpu-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-gpu-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-vendor-badge" class="vendor-badge">NVIDIA</span>
+          <h3 id="modal-gpu-title">GeForce RTX 5090</h3>
+          <p id="modal-gpu-sub" class="modal-sub">Blackwell • GB202 • Released 2025-01-23</p>
+        </div>
+        <button type="button" id="modal-close-btn" class="btn btn-ghost modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body">
+        <!-- Populated by app.js -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-compare-btn" class="btn btn-primary">+ Add to Side-by-Side Compare</button>
+        <button type="button" id="modal-close-footer" class="btn btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GPU-Bench SpecDB — Built for RTX 30/40/50 &amp; RX 6000/7000/9000 specs &amp; comparison</span>
+      <span>Specifications compiled from TechPowerUp GPU Database records • Pricing omitted</span>
+    </div>
+  </footer>
+
+  <script src="data/gpus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
